@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { siteData } from '../data/site';
+import { withBase } from '../utils/paths';
 
 interface Props {
   title?: string;
@@ -13,6 +14,12 @@ const {
   description = siteData.seo.description,
   ogImage = siteData.seo.ogImage,
 } = Astro.props;
+
+const resolvedOgImage = new URL(
+  withBase(ogImage),
+  Astro.site ?? 'https://migasdelcielo.github.io'
+).toString();
+const faviconHref = withBase('/favicon.svg');
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -84,15 +91,15 @@ const structuredData = {
     />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={resolvedOgImage} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={resolvedOgImage} />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={faviconHref} />
 
     <!-- Google Fonts: Plus Jakarta Sans (títulos) + Inter (lectura) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

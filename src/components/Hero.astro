@@ -1,5 +1,6 @@
 ---
 import { siteData } from '../data/site';
+import { withBase } from '../utils/paths';
 import Icon from './Icon.astro';
 
 const accentStyles = {
@@ -92,7 +93,7 @@ const accentStyles = {
             class="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-surface-subtle shadow-[0_24px_60px_-24px_rgba(15,76,129,0.22)]"
           >
             <img
-              src={siteData.hero.image.src}
+              src={withBase(siteData.hero.image.src)}
               alt={siteData.hero.image.alt}
               width="1200"
               height="900"
