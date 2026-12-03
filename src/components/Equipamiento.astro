@@ -1,7 +1,11 @@
 ---
+import { getWhatsappUrl } from '../data/clinica';
 import { equipamientoData } from '../data/servicios';
-import { siteData } from '../data/site';
 import Icon from './Icon.astro';
+
+const guardiaWhatsappHref = getWhatsappUrl(
+  'Hola, necesito hacer una consulta rápida por Guardia / Urgencias en SE. M. AP.'
+);
 
 const cardAccentStyles = {
   primary: {
@@ -123,7 +127,7 @@ const cardAccentStyles = {
 
         <div class="relative mt-6 flex flex-col gap-2.5 pt-2">
           <a
-            href={siteData.contact.whatsappUrl}
+            href={guardiaWhatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-primary shadow-xs transition-colors hover:bg-blue-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary"

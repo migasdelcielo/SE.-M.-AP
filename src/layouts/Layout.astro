@@ -1,7 +1,9 @@
 ---
 import '../styles/global.css';
+import { clinica } from '../data/clinica';
 import { siteData } from '../data/site';
 import { withBase } from '../utils/paths';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 
 interface Props {
   title?: string;
@@ -24,12 +26,13 @@ const faviconHref = withBase('/favicon.svg');
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'MedicalClinic',
-  name: `${siteData.brand.shortName} - ${siteData.brand.fullName}`,
+  name: `${clinica.nombre} - ${clinica.nombreCompleto}`,
   description,
-  telephone: siteData.contact.phoneDisplay,
-  email: siteData.contact.email,
+  telephone: clinica.telefonoFijo,
+  email: clinica.email,
   address: {
     '@type': 'PostalAddress',
+    streetAddress: clinica.direccion,
     addressLocality: 'Apóstoles',
     addressRegion: 'Misiones',
     addressCountry: 'AR',
@@ -48,7 +51,7 @@ const structuredData = {
       ],
       opens: '00:00',
       closes: '23:59',
-      description: 'Guardia Médica 24 hs',
+      description: clinica.horarios.guardia,
     },
     {
       '@type': 'OpeningHoursSpecification',
@@ -59,10 +62,11 @@ const structuredData = {
         'Thursday',
         'Friday',
         'Saturday',
+        'Sunday',
       ],
       opens: '07:00',
       closes: '21:00',
-      description: 'Atención General y Consultorios',
+      description: clinica.horarios.general,
     },
   ],
 };
@@ -87,7 +91,7 @@ const structuredData = {
     <meta property="og:locale" content={siteData.seo.locale} />
     <meta
       property="og:site_name"
-      content={`${siteData.brand.shortName} — ${siteData.brand.fullName}`}
+      content={`${clinica.nombre} — ${clinica.nombreCompleto}`}
     />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -115,7 +119,7 @@ const structuredData = {
       set:html={JSON.stringify(structuredData)}
     />
   </head>
-  <body class="min-h-screen flex flex-col bg-surface text-ink-muted selection:bg-primary/15 selection:text-primary">
+  <body class="min-h-screen flex flex-col bg-surface text-ink-muted selection:bg-primary/15 selection:text-primary overflow-x-clip">
     <a
       href="#contenido-principal"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
@@ -124,5 +128,7 @@ const structuredData = {
     </a>
 
     <slot />
+
+    <WhatsAppFloat />
   </body>
 </html>

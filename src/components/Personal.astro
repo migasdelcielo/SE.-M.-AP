@@ -1,8 +1,12 @@
 ---
+import { clinica, getWhatsappUrl } from '../data/clinica';
 import { personalAreas, personalHeader } from '../data/equipo';
-import { siteData } from '../data/site';
 import { withBase } from '../utils/paths';
 import Icon from './Icon.astro';
+
+const personalWhatsappHref = getWhatsappUrl(
+  'Hola, quisiera realizar una consulta en SE. M. AP.'
+);
 ---
 
 <section
@@ -132,7 +136,7 @@ import Icon from './Icon.astro';
               Administración y Consultorios
             </p>
             <p class="text-sm sm:text-base font-bold text-ink">
-              {siteData.hours.generalTime}
+              {clinica.horarios.generalCorto}
             </p>
           </div>
         </div>
@@ -150,17 +154,17 @@ import Icon from './Icon.astro';
           </span>
           <div>
             <p class="text-xs font-semibold uppercase tracking-wide text-ink-muted">
-              {siteData.hours.emergencyLabel}
+              Guardia Médica
             </p>
             <p class="text-sm sm:text-base font-bold text-ink">
-              {siteData.hours.emergencyTime}
+              {clinica.horarios.guardia}
             </p>
           </div>
         </div>
       </div>
 
       <a
-        href={siteData.contact.whatsappUrl}
+        href={personalWhatsappHref}
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-primary-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"

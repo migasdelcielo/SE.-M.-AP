@@ -1,6 +1,6 @@
 ---
+import { getWhatsappUrl } from '../data/clinica';
 import { especialistas, especialistasHeader } from '../data/equipo';
-import { siteData } from '../data/site';
 import { withBase } from '../utils/paths';
 import Icon from './Icon.astro';
 
@@ -17,8 +17,9 @@ function getInitials(nombre: string): string {
 }
 
 function buildWhatsappHref(nombre: string, especialidad: string): string {
-  const message = `Hola, quisiera pedir un turno con ${nombre} (${especialidad}) en SE. M. AP.`;
-  return `${siteData.contact.whatsappUrl}?text=${encodeURIComponent(message)}`;
+  return getWhatsappUrl(
+    `Hola, quisiera pedir un turno con ${nombre} (${especialidad}) en SE. M. AP.`
+  );
 }
 ---
 
