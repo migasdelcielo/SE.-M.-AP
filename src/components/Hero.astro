@@ -1,0 +1,157 @@
+---
+import { siteData } from '../data/site';
+import Icon from './Icon.astro';
+
+const accentStyles = {
+  emergency: {
+    iconBox: 'bg-emergency-light text-emergency-dark border-red-200/70',
+    dot: 'bg-emergency',
+  },
+  primary: {
+    iconBox: 'bg-primary-light text-primary border-primary/15',
+    dot: 'bg-primary',
+  },
+  secondary: {
+    iconBox: 'bg-secondary-light text-secondary-dark border-secondary/20',
+    dot: 'bg-secondary',
+  },
+} as const;
+---
+
+<section
+  id="inicio"
+  class="relative overflow-hidden bg-gradient-to-b from-white via-white to-surface-subtle pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Grilla principal en 2 columnas -->
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Columna izquierda: Mensaje institucional y acciones -->
+      <div class="lg:col-span-6 space-y-6">
+        <p
+          class="inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold tracking-wide text-secondary-dark"
+        >
+          <span
+            class="h-1.5 w-6 rounded-full bg-secondary shrink-0"
+            aria-hidden="true"
+          ></span>
+          <span>{siteData.hero.eyebrow}</span>
+        </p>
+
+        <h1
+          class="text-3xl sm:text-4xl lg:text-[2.75rem] xl:text-[3.125rem] font-extrabold tracking-tight text-ink leading-[1.12]"
+        >
+          {siteData.hero.headline}
+        </h1>
+
+        <p class="max-w-xl text-base sm:text-lg leading-relaxed text-ink-muted">
+          {siteData.hero.subtitle}
+        </p>
+
+        <!-- Botones de acción -->
+        <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+          <a
+            id="hero-whatsapp-cta"
+            href={siteData.hero.primaryCta.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 rounded-xl bg-primary px-6 py-3.5 text-sm sm:text-base font-semibold text-white shadow-sm transition-all hover:bg-primary-dark hover:shadow-md hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
+            <Icon name="whatsapp" class="h-5 w-5 shrink-0" />
+            <span>{siteData.hero.primaryCta.label}</span>
+          </a>
+
+          <a
+            id="hero-specialties-cta"
+            href={siteData.hero.secondaryCta.href}
+            class="group inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm sm:text-base font-semibold text-ink transition-all hover:border-primary/40 hover:bg-primary-light/60 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
+            <span>{siteData.hero.secondaryCta.label}</span>
+            <Icon
+              name="arrow-right"
+              class="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+            />
+          </a>
+        </div>
+
+        <!-- Nota institucional sutil -->
+        <div
+          class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs sm:text-sm text-ink-muted"
+        >
+          <span class="inline-flex items-center gap-2">
+            <Icon name="shield-check" class="h-4 w-4 text-secondary shrink-0" />
+            <span>Atención personalizada y equipamiento moderno</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Columna derecha: Contenedor visual de la clínica -->
+      <div class="lg:col-span-6">
+        <div class="relative">
+          <!-- Marco fotográfico institucional (listo para reemplazar con fotos reales de SE. M. AP.) -->
+          <div
+            class="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-surface-subtle shadow-[0_24px_60px_-24px_rgba(15,76,129,0.22)]"
+          >
+            <img
+              src={siteData.hero.image.src}
+              alt={siteData.hero.image.alt}
+              width="1200"
+              height="900"
+              loading="eager"
+              decoding="async"
+              class="aspect-[4/3] w-full object-cover"
+            />
+
+            <!-- Gradiente inferior muy sutil para legibilidad de etiqueta -->
+            <div
+              class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-900/45 via-slate-900/10 to-transparent"
+              aria-hidden="true"
+            ></div>
+
+            <!-- Etiqueta flotante institucional sobre la imagen -->
+            <div
+              class="absolute bottom-4 left-4 right-4 sm:right-auto flex items-center gap-2.5 rounded-xl bg-white/95 backdrop-blur-sm px-4 py-2.5 shadow-sm border border-white/80"
+            >
+              <span
+                class="flex h-7 w-7 items-center justify-center rounded-lg bg-primary-light text-primary shrink-0"
+              >
+                <Icon name="map-pin" class="h-4 w-4" />
+              </span>
+              <span class="text-xs sm:text-sm font-semibold text-ink">
+                {siteData.hero.image.caption}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra inferior de 3 tarjetas de datos clave -->
+    <div
+      class="mt-10 sm:mt-12 lg:mt-14 grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-6"
+      aria-label="Datos clave de atención en SE. M. AP."
+    >
+      {
+        siteData.hero.highlights.map((item) => {
+          const style = accentStyles[item.accent];
+          return (
+            <article class="flex items-start gap-4 rounded-2xl border border-slate-200/85 bg-white p-5 sm:p-6 shadow-xs transition-all duration-200 hover:border-slate-300/90 hover:shadow-md">
+              <div
+                class={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border ${style.iconBox}`}
+              >
+                <Icon name={item.icon} class="h-6 w-6" />
+              </div>
+              <div class="min-w-0">
+                <h2 class="text-base font-bold text-ink leading-snug">
+                  {item.title}
+                </h2>
+                <p class="mt-1 text-sm leading-relaxed text-ink-muted">
+                  {item.description}
+                </p>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,221 @@
+---
+import { siteData } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<header
+  class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/90"
+>
+  <nav
+    aria-label="Navegación principal"
+    class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+  >
+    <div class="flex h-20 items-center justify-between gap-4">
+      <!-- Izquierda: Marca institucional -->
+      <a
+        href="#inicio"
+        class="group flex items-center gap-3 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-lg"
+        aria-label={`${siteData.brand.shortName} - ${siteData.brand.fullName}, volver al inicio`}
+      >
+        <span
+          class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white shadow-xs transition-colors group-hover:bg-primary-dark"
+          aria-hidden="true"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            class="h-5 w-5"
+          >
+            <rect x="10" y="3.5" width="4" height="17" rx="1.2" fill="currentColor" />
+            <rect x="3.5" y="10" width="17" height="4" rx="1.2" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="flex flex-col leading-none">
+          <span
+            class="font-[var(--font-heading)] text-lg sm:text-xl font-extrabold tracking-tight text-primary"
+          >
+            {siteData.brand.shortName}
+          </span>
+          <span class="mt-0.5 text-[11px] sm:text-xs font-medium text-ink-muted">
+            {siteData.brand.fullName}
+          </span>
+        </span>
+      </a>
+
+      <!-- Centro: Enlaces de navegación (Desktop) -->
+      <ul class="hidden lg:flex items-center gap-1 xl:gap-2">
+        {
+          siteData.navigation.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="whitespace-nowrap rounded-lg px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-medium text-ink-muted transition-colors hover:bg-surface-subtle hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <!-- Derecha: Guardia 24 hs + CTA WhatsApp (Desktop) -->
+      <div class="hidden lg:flex items-center gap-3 shrink-0">
+        <span
+          class="inline-flex items-center gap-2 rounded-full bg-emergency-light px-3 py-1.5 text-xs font-semibold text-emergency-dark border border-red-200/80 whitespace-nowrap"
+          role="status"
+          aria-label="Servicio de Guardia Médica disponible las 24 horas"
+        >
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span
+              class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emergency opacity-75"
+            ></span>
+            <span
+              class="relative inline-flex h-2 w-2 rounded-full bg-emergency"
+            ></span>
+          </span>
+          {siteData.hours.emergencyShort}
+        </span>
+
+        <a
+          id="nav-whatsapp-cta"
+          href={siteData.contact.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs xl:text-sm font-semibold text-white shadow-xs transition-all hover:bg-primary-dark hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 whitespace-nowrap"
+        >
+          <Icon name="whatsapp" class="h-4 w-4 shrink-0" />
+          <span>Turnos por WhatsApp</span>
+        </a>
+      </div>
+
+      <!-- Controles Mobile -->
+      <div class="flex lg:hidden items-center gap-2.5">
+        <span
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-emergency-light px-2.5 py-1 text-xs font-semibold text-emergency-dark border border-red-200/80"
+          role="status"
+        >
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span
+              class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emergency opacity-75"
+            ></span>
+            <span
+              class="relative inline-flex h-2 w-2 rounded-full bg-emergency"
+            ></span>
+          </span>
+          {siteData.hours.emergencyShort}
+        </span>
+
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-ink transition-colors hover:bg-surface-subtle hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Abrir menú de navegación"
+        >
+          <span data-icon-open>
+            <Icon name="menu" class="h-5 w-5" />
+          </span>
+          <span data-icon-close class="hidden">
+            <Icon name="close" class="h-5 w-5" />
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú desplegable Mobile -->
+    <div
+      id="mobile-menu"
+      class="hidden lg:hidden border-t border-slate-200/80 pb-5 pt-4"
+    >
+      <ul class="flex flex-col space-y-1">
+        {
+          siteData.navigation.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                data-mobile-nav-link
+                class="block rounded-xl px-3.5 py-2.5 text-base font-medium text-ink transition-colors hover:bg-surface-subtle hover:text-primary"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-4 flex flex-col gap-3 border-t border-slate-200/80 pt-4">
+        <div
+          class="flex items-center justify-between rounded-xl bg-emergency-light px-4 py-2.5 border border-red-200/80"
+        >
+          <div class="flex items-center gap-2.5">
+            <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
+              <span
+                class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emergency opacity-75"
+              ></span>
+              <span
+                class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emergency"
+              ></span>
+            </span>
+            <span class="text-sm font-semibold text-emergency-dark">
+              {siteData.hours.emergencyShort}
+            </span>
+          </div>
+          <span class="text-xs font-medium text-emergency-dark/90">
+            Todos los días
+          </span>
+        </div>
+
+        <a
+          href={siteData.contact.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-primary-dark"
+        >
+          <Icon name="whatsapp" class="h-4 w-4 shrink-0" />
+          <span>Turnos por WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const openIcon = toggleBtn?.querySelector('[data-icon-open]');
+  const closeIcon = toggleBtn?.querySelector('[data-icon-close]');
+  const mobileLinks = document.querySelectorAll('[data-mobile-nav-link]');
+
+  const setMenuState = (isOpen: boolean) => {
+    if (!toggleBtn || !mobileMenu) return;
+    mobileMenu.classList.toggle('hidden', !isOpen);
+    openIcon?.classList.toggle('hidden', isOpen);
+    closeIcon?.classList.toggle('hidden', !isOpen);
+    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    toggleBtn.setAttribute(
+      'aria-label',
+      isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'
+    );
+  };
+
+  toggleBtn?.addEventListener('click', () => {
+    const isCurrentlyOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuState(!isCurrentlyOpen);
+  });
+
+  mobileLinks.forEach((link) => {
+    link.addEventListener('click', () => setMenuState(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (
+      event.key === 'Escape' &&
+      toggleBtn?.getAttribute('aria-expanded') === 'true'
+    ) {
+      setMenuState(false);
+      toggleBtn.focus();
+    }
+  });
+</script>
