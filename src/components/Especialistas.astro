@@ -1,0 +1,233 @@
+---
+import { especialistas, especialistasHeader } from '../data/equipo';
+import { siteData } from '../data/site';
+import { withBase } from '../utils/paths';
+import Icon from './Icon.astro';
+
+const especialidadesUnicas = [
+  ...new Set(especialistas.map((item) => item.especialidad)),
+];
+
+function getInitials(nombre: string): string {
+  const cleaned = nombre.replace(/^(Dra?\.|Lic\.)\s*/i, '').trim();
+  const parts = cleaned.split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'SM';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+function buildWhatsappHref(nombre: string, especialidad: string): string {
+  const message = `Hola, quisiera pedir un turno con ${nombre} (${especialidad}) en SE. M. AP.`;
+  return `${siteData.contact.whatsappUrl}?text=${encodeURIComponent(message)}`;
+}
+---
+
+<section
+  id="especialistas"
+  class="scroll-mt-20 bg-surface-subtle py-20 border-t border-slate-200/70"
+  aria-labelledby="especialistas-heading"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Encabezado de sección -->
+    <div class="mx-auto max-w-3xl text-center">
+      <p
+        class="inline-flex items-center justify-center gap-2.5 text-xs sm:text-sm font-semibold tracking-wide text-secondary-dark"
+      >
+        <span
+          class="h-1.5 w-6 rounded-full bg-secondary shrink-0"
+          aria-hidden="true"
+        ></span>
+        <span>{especialistasHeader.eyebrow}</span>
+      </p>
+
+      <h2
+        id="especialistas-heading"
+        class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-ink leading-tight"
+      >
+        {especialistasHeader.title}
+      </h2>
+
+      <p class="mt-4 text-base sm:text-lg leading-relaxed text-ink-muted">
+        {especialistasHeader.subtitle}
+      </p>
+    </div>
+
+    <!-- Barra interactiva de filtros por especialidad -->
+    <div
+      class="mt-10 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5"
+      role="group"
+      aria-label="Filtrar especialistas por especialidad"
+    >
+      <button
+        type="button"
+        data-specialty-filter="todas"
+        aria-pressed="true"
+        class="cursor-pointer rounded-full border border-primary bg-primary px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-xs transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+      >
+        Todas
+      </button>
+
+      {
+        especialidadesUnicas.map((especialidad) => (
+          <button
+            type="button"
+            data-specialty-filter={especialidad}
+            aria-pressed="false"
+            class="cursor-pointer rounded-full border border-slate-200 bg-white px-4 py-2 text-xs sm:text-sm font-medium text-ink-muted transition-all hover:border-primary/40 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
+            {especialidad}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Indicador accesible de cantidad visible -->
+    <p
+      id="especialistas-count"
+      aria-live="polite"
+      class="mt-4 text-center text-xs sm:text-sm text-ink-muted"
+    >
+      Mostrando {especialistas.length} profesionales
+    </p>
+
+    <!-- Grilla de especialistas (1 col mobile, 2 cols tablet, 3 cols desktop) -->
+    <div
+      id="especialistas-grid"
+      class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+    >
+      {
+        especialistas.map((prof) => (
+          <article
+            data-especialista-card
+            data-especialidad={prof.especialidad}
+            class="flex flex-col justify-between rounded-2xl border border-slate-200/85 bg-white p-6 shadow-xs transition-all duration-200 hover:border-slate-300/90 hover:shadow-md"
+          >
+            <div>
+              <!-- Avatar + Badge de especialidad -->
+              <div class="flex items-start justify-between gap-3">
+                {prof.foto ? (
+                  <img
+                    src={withBase(prof.foto)}
+                    alt={`Foto de ${prof.nombre}`}
+                    width="64"
+                    height="64"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-primary/15"
+                  />
+                ) : (
+                  <div
+                    class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-primary/15 bg-primary-light font-[var(--font-heading)] text-lg font-extrabold tracking-tight text-primary"
+                    aria-hidden="true"
+                  >
+                    {getInitials(prof.nombre)}
+                  </div>
+                )}
+
+                <span class="inline-flex items-center rounded-full border border-teal-200/70 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800">
+                  {prof.especialidad}
+                </span>
+              </div>
+
+              <!-- Nombre y matrícula -->
+              <div class="mt-5">
+                <h3 class="text-lg font-bold tracking-tight text-ink leading-snug">
+                  {prof.nombre}
+                </h3>
+                <p class="mt-1 text-xs font-semibold tracking-wide text-ink-muted">
+                  Matrícula: {prof.matricula}
+                </p>
+              </div>
+
+              <!-- Días y horarios de atención -->
+              <div class="mt-4 flex items-start gap-2.5 rounded-xl bg-surface-subtle px-3.5 py-2.5 text-xs sm:text-sm text-ink-muted border border-slate-200/60">
+                <Icon
+                  name="calendar"
+                  class="mt-0.5 h-4 w-4 shrink-0 text-secondary-dark"
+                />
+                <span class="leading-snug">{prof.diasAtencion}</span>
+              </div>
+            </div>
+
+            <!-- Botón secundario de turno por WhatsApp -->
+            <div class="mt-5 pt-4 border-t border-slate-100">
+              <a
+                href={buildWhatsappHref(prof.nombre, prof.especialidad)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-primary/25 bg-primary-light/50 px-4 py-2.5 text-sm font-semibold text-primary transition-all hover:border-primary hover:bg-primary hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              >
+                <Icon name="whatsapp" class="h-4 w-4 shrink-0" />
+                <span>Pedir turno</span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>(
+    '[data-specialty-filter]'
+  );
+  const cards = document.querySelectorAll<HTMLElement>(
+    '[data-especialista-card]'
+  );
+  const countEl = document.getElementById('especialistas-count');
+
+  const activeClasses = [
+    'bg-primary',
+    'text-white',
+    'border-primary',
+    'font-semibold',
+    'shadow-xs',
+  ];
+  const inactiveClasses = [
+    'bg-white',
+    'text-ink-muted',
+    'border-slate-200',
+    'font-medium',
+    'hover:border-primary/40',
+    'hover:text-primary',
+  ];
+
+  const applyFilter = (selected: string) => {
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const cardSpecialty = card.dataset.especialidad ?? '';
+      const isMatch = selected === 'todas' || cardSpecialty === selected;
+      card.classList.toggle('hidden', !isMatch);
+      if (isMatch) visibleCount += 1;
+    });
+
+    filterButtons.forEach((btn) => {
+      const isActive = btn.dataset.specialtyFilter === selected;
+      btn.setAttribute('aria-pressed', String(isActive));
+      if (isActive) {
+        btn.classList.remove(...inactiveClasses);
+        btn.classList.add(...activeClasses);
+      } else {
+        btn.classList.remove(...activeClasses);
+        btn.classList.add(...inactiveClasses);
+      }
+    });
+
+    if (countEl) {
+      const label = visibleCount === 1 ? 'profesional' : 'profesionales';
+      countEl.textContent =
+        selected === 'todas'
+          ? `Mostrando ${visibleCount} ${label}`
+          : `Mostrando ${visibleCount} ${label} en ${selected}`;
+    }
+  };
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const target = button.dataset.specialtyFilter ?? 'todas';
+      applyFilter(target);
+    });
+  });
+</script>
