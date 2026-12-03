@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Cuando se conecte el dominio propio (ej. semap.com.ar) y @astrojs/sitemap, descomentar y actualizar:
+# Sitemap: https://semap.com.ar/sitemap-index.xml

@@ -1,4 +1,4 @@
-import { clinica, getWhatsappUrl } from './clinica';
+import { clinica } from './clinica';
 
 export interface NavItem {
   readonly label: string;
@@ -11,6 +11,15 @@ export interface HeroHighlight {
   readonly description: string;
   readonly icon: 'emergency' | 'clock' | 'hospital';
   readonly accent: 'emergency' | 'primary' | 'secondary';
+}
+
+export interface HeroPrimaryCta {
+  readonly label: string;
+}
+
+export interface HeroSecondaryCta {
+  readonly label: string;
+  readonly href: string;
 }
 
 export const siteData = {
@@ -53,12 +62,11 @@ export const siteData = {
       'En SE. M. AP. reunimos consultorios externos, internación, quirófano, neonatología y diagnóstico por imágenes en un entorno moderno, seguro y cercano para vos y tu familia.',
     primaryCta: {
       label: 'Solicitar turno por WhatsApp',
-      href: getWhatsappUrl('Hola, quisiera solicitar un turno en SE. M. AP.'),
-    },
+    } as HeroPrimaryCta,
     secondaryCta: {
       label: 'Ver especialidades',
       href: '#especialistas',
-    },
+    } as HeroSecondaryCta,
     image: {
       // Reemplazar /public/images/clinic-hero.jpg por fotografía oficial de la clínica
       src: '/images/clinic-hero.jpg',

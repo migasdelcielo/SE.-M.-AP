@@ -21,7 +21,9 @@ const resolvedOgImage = new URL(
   withBase(ogImage),
   Astro.site ?? 'https://migasdelcielo.github.io'
 ).toString();
-const faviconHref = withBase('/favicon.svg');
+const faviconSvgHref = withBase('/favicon.svg');
+const faviconIcoHref = withBase('/favicon.ico');
+const appleTouchIconHref = withBase('/apple-touch-icon.png');
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -103,7 +105,9 @@ const structuredData = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={resolvedOgImage} />
 
-    <link rel="icon" type="image/svg+xml" href={faviconHref} />
+    <link rel="icon" type="image/svg+xml" href={faviconSvgHref} />
+    <link rel="icon" href={faviconIcoHref} sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href={appleTouchIconHref} />
 
     <!-- Google Fonts: Plus Jakarta Sans (títulos) + Inter (lectura) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
