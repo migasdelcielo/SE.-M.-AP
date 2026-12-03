@@ -1,5 +1,6 @@
 ---
 import { siteData } from '../data/site';
+import { withBase } from '../utils/paths';
 import Icon from './Icon.astro';
 ---
 
@@ -8,49 +9,46 @@ import Icon from './Icon.astro';
 >
   <nav
     aria-label="Navegación principal"
-    class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+    class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-6 xl:px-8"
   >
-    <div class="flex h-20 items-center justify-between gap-4">
-      <!-- Izquierda: Marca institucional -->
+    <div class="flex h-20 items-center justify-between gap-2 xl:gap-4">
+      <!-- Izquierda: Marca institucional con logo oficial -->
       <a
         href="#inicio"
-        class="group flex items-center gap-3 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-lg"
+        class="group flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-lg"
         aria-label={`${siteData.brand.shortName} - ${siteData.brand.fullName}, volver al inicio`}
       >
-        <span
-          class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white shadow-xs transition-colors group-hover:bg-primary-dark"
-          aria-hidden="true"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            class="h-5 w-5"
-          >
-            <rect x="10" y="3.5" width="4" height="17" rx="1.2" fill="currentColor" />
-            <rect x="3.5" y="10" width="17" height="4" rx="1.2" fill="currentColor" />
-          </svg>
-        </span>
+        <img
+          src={withBase(siteData.brand.logo.src)}
+          alt={siteData.brand.logo.alt}
+          width="359"
+          height="265"
+          loading="eager"
+          decoding="async"
+          class="h-10 xl:h-11 w-auto object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-[1.03]"
+        />
         <span class="flex flex-col leading-none">
           <span
-            class="font-[var(--font-heading)] text-lg sm:text-xl font-extrabold tracking-tight text-primary"
+            class="font-[var(--font-heading)] text-base sm:text-lg font-extrabold tracking-tight text-primary whitespace-nowrap"
           >
             {siteData.brand.shortName}
           </span>
-          <span class="mt-0.5 text-[11px] sm:text-xs font-medium text-ink-muted">
+          <span
+            class="mt-0.5 text-[11px] font-medium text-ink-muted whitespace-nowrap lg:hidden xl:block"
+          >
             {siteData.brand.fullName}
           </span>
         </span>
       </a>
 
       <!-- Centro: Enlaces de navegación (Desktop) -->
-      <ul class="hidden lg:flex items-center gap-1 xl:gap-2">
+      <ul class="hidden lg:flex items-center gap-0.5 xl:gap-1">
         {
           siteData.navigation.map((item) => (
             <li>
               <a
                 href={item.href}
-                class="whitespace-nowrap rounded-lg px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-medium text-ink-muted transition-colors hover:bg-surface-subtle hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                class="whitespace-nowrap rounded-lg px-2 xl:px-2.5 py-2 text-xs xl:text-[13.5px] font-medium text-ink-muted transition-colors hover:bg-surface-subtle hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 {item.label}
               </a>
@@ -60,9 +58,9 @@ import Icon from './Icon.astro';
       </ul>
 
       <!-- Derecha: Guardia 24 hs + CTA WhatsApp (Desktop) -->
-      <div class="hidden lg:flex items-center gap-3 shrink-0">
+      <div class="hidden lg:flex items-center gap-2 xl:gap-2.5 shrink-0">
         <span
-          class="inline-flex items-center gap-2 rounded-full bg-emergency-light px-3 py-1.5 text-xs font-semibold text-emergency-dark border border-red-200/80 whitespace-nowrap"
+          class="inline-flex items-center gap-1.5 rounded-full bg-emergency-light px-2.5 py-1.5 text-[11px] xl:text-xs font-semibold text-emergency-dark border border-red-200/80 whitespace-nowrap"
           role="status"
           aria-label="Servicio de Guardia Médica disponible las 24 horas"
         >
@@ -82,7 +80,7 @@ import Icon from './Icon.astro';
           href={siteData.contact.whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs xl:text-sm font-semibold text-white shadow-xs transition-all hover:bg-primary-dark hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 whitespace-nowrap"
+          class="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3 xl:px-3.5 py-2 xl:py-2.5 text-xs xl:text-[13px] font-semibold text-white shadow-xs transition-all hover:bg-primary-dark hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 whitespace-nowrap"
         >
           <Icon name="whatsapp" class="h-4 w-4 shrink-0" />
           <span>Turnos por WhatsApp</span>

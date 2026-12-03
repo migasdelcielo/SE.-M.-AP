@@ -19,6 +19,10 @@ export const siteData = {
     description:
       'Institución médica privada dedicada al cuidado integral de la salud en Apóstoles, Misiones. Contamos con consultorios externos, internación, quirófano, neonatología, diagnóstico por imágenes y guardia médica las 24 horas.',
     location: 'Apóstoles, Misiones, Argentina',
+    logo: {
+      src: '/images/logo-semap.webp',
+      alt: 'Logo oficial de SE. M. AP. — Servicios Médicos Apóstoles',
+    },
   },
 
   seo: {

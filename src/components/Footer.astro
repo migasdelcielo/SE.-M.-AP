@@ -1,5 +1,6 @@
 ---
 import { siteData } from '../data/site';
+import { withBase } from '../utils/paths';
 import Icon from './Icon.astro';
 
 const currentYear = new Date().getFullYear();
@@ -18,18 +19,17 @@ const currentYear = new Date().getFullYear();
           class="inline-flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-lg"
         >
           <span
-            class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white"
-            aria-hidden="true"
+            class="flex items-center justify-center rounded-xl bg-white px-2.5 py-1.5 shadow-xs"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              class="h-5 w-5"
-            >
-              <rect x="10" y="3.5" width="4" height="17" rx="1.2" fill="currentColor" />
-              <rect x="3.5" y="10" width="17" height="4" rx="1.2" fill="currentColor" />
-            </svg>
+            <img
+              src={withBase(siteData.brand.logo.src)}
+              alt={siteData.brand.logo.alt}
+              width="359"
+              height="265"
+              loading="lazy"
+              decoding="async"
+              class="h-10 w-auto object-contain"
+            />
           </span>
           <span class="flex flex-col leading-none">
             <span
