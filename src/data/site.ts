@@ -28,7 +28,7 @@ export const siteData = {
     fullName: clinica.nombreCompleto,
     tagline: 'Clínica Médica Privada en Apóstoles, Misiones',
     description:
-      'Institución médica privada dedicada al cuidado integral de la salud en Apóstoles, Misiones. Contamos con consultorios externos, internación, quirófano, neonatología, diagnóstico por imágenes y guardia médica las 24 horas.',
+      'Institución médica privada dedicada al cuidado integral de la salud en Apóstoles, Misiones. Contamos con consultorios externos, internación, quirófano, obstetricia con recepción del recién nacido, diagnóstico por imágenes y guardia médica las 24 horas.',
     location: clinica.direccion,
     logo: {
       src: '/images/logo-semap.webp',
@@ -39,7 +39,7 @@ export const siteData = {
   seo: {
     title: `${clinica.nombre} | ${clinica.nombreCompleto} — Clínica y Guardia 24 hs en Apóstoles, Misiones`,
     description:
-      'Clínica médica en Apóstoles, Misiones. Guardia médica 24 hs, consultorios externos de 7:00 a 21:00 hs, internación, quirófano, neonatología, ecografías y rayos X. Solicitá tu turno por WhatsApp.',
+      'Clínica médica en Apóstoles, Misiones. Guardia médica 24 hs, consultorios externos de 7:00 a 21:00 hs, internación, quirófano, obstetricia con recepción del recién nacido, ecografías y rayos X. Solicitá tu turno por WhatsApp.',
     locale: 'es_AR',
     region: 'AR-N',
     placename: 'Apóstoles, Misiones',
@@ -59,7 +59,7 @@ export const siteData = {
     eyebrow: 'Apóstoles, Misiones • Atención integral de la salud',
     headline: 'Cuidamos tu salud con tecnología médica y atención las 24 horas',
     subtitle:
-      'En SE. M. AP. reunimos consultorios externos, internación, quirófano, neonatología y diagnóstico por imágenes en un entorno moderno, seguro y cercano para vos y tu familia.',
+      'En SE. M. AP. reunimos consultorios externos, internación, quirófano, obstetricia con recepción del recién nacido y diagnóstico por imágenes en un entorno moderno, seguro y cercano para vos y tu familia.',
     primaryCta: {
       label: 'Solicitar turno por WhatsApp',
     } as HeroPrimaryCta,
@@ -91,7 +91,7 @@ export const siteData = {
       {
         id: 'diagnostico-internacion',
         title: 'Diagnóstico e Internación',
-        description: 'Quirófano, Neonatología, Ecografías y Rayos X.',
+        description: 'Quirófano, Obstetricia, Ecografías y Rayos X.',
         icon: 'hospital',
         accent: 'secondary',
       },

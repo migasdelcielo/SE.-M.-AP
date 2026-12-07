@@ -27,14 +27,14 @@ export const equipamientoData = {
   eyebrow: 'Tecnología y Diagnóstico',
   title: 'Equipamiento Médico y Áreas de Atención',
   subtitle:
-    'Integramos tecnología de diagnóstico por imágenes, áreas de alta complejidad y consultorios externos para ofrecer respuestas médicas oportunas y precisas en Apóstoles.',
+    'Integramos diagnóstico por imágenes, áreas de internación, cirugía y consultorios externos para ofrecer respuestas médicas oportunas y precisas en Apóstoles.',
   items: [
     {
-      id: 'neonatologia',
-      title: 'Sala de Neonatología',
+      id: 'recepcion-recien-nacido',
+      title: 'Recepción del Recién Nacido',
       description:
-        'Atención especializada y monitoreo continuo para recién nacidos, con equipamiento específico y seguimiento estrecho por profesionales capacitados.',
-      category: 'Alta Complejidad',
+        'Equipamiento básico esencial y asistencia médica preparada para la recepción del recién nacido, primeros controles y atención de las patologías neonatales más frecuentes.',
+      category: 'Atención Neonatal Básica',
       icon: 'baby',
       accent: 'secondary',
     },

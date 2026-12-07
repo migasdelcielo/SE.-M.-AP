@@ -1,5 +1,6 @@
 ---
 import { clinica, getWhatsappUrl } from '../data/clinica';
+import { withBase } from '../utils/paths';
 import Icon from './Icon.astro';
 
 const directWhatsappHref = getWhatsappUrl(
@@ -272,6 +273,36 @@ const motivosConsulta = [
               <p class="mt-2.5 text-center text-xs text-ink-muted">
                 Se abrirá WhatsApp en una nueva pestaña con tu mensaje ya armado.
               </p>
+
+              <!-- Aviso breve de privacidad y no-emergencias -->
+              <div
+                class="mt-4 flex items-start gap-2.5 rounded-xl border border-slate-200/80 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-ink-muted"
+              >
+                <Icon
+                  name="shield-check"
+                  class="mt-0.5 h-4 w-4 shrink-0 text-secondary-dark"
+                />
+                <p>
+                  Este canal es exclusivamente para solicitud de turnos y
+                  consultas administrativas. Por favor,{' '}
+                  <strong class="font-semibold text-ink">
+                    no envíes estudios ni datos clínicos sensibles
+                  </strong>{' '}
+                  por este medio. Ante urgencias médicas, acudí directamente a
+                  nuestra{' '}
+                  <strong class="font-semibold text-emergency-dark">
+                    {clinica.horarios.guardiaCorta}
+                  </strong>
+                  . Consultá nuestro{' '}
+                  <a
+                    href={withBase('/aviso-legal')}
+                    class="font-semibold text-primary underline underline-offset-2 hover:text-primary-dark"
+                  >
+                    Aviso Legal y Política de Privacidad
+                  </a>
+                  .
+                </p>
+              </div>
             </div>
           </form>
 

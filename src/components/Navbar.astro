@@ -19,7 +19,7 @@ const navWhatsappHref = getWhatsappUrl(
     <div class="flex h-20 items-center justify-between gap-2 xl:gap-4">
       <!-- Izquierda: Marca institucional con logo oficial -->
       <a
-        href="#inicio"
+        href={withBase('/#inicio')}
         class="group flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-lg"
         aria-label={`${clinica.nombre} - ${clinica.nombreCompleto}, volver al inicio`}
       >
@@ -52,7 +52,7 @@ const navWhatsappHref = getWhatsappUrl(
           siteData.navigation.map((item) => (
             <li>
               <a
-                href={item.href}
+                href={withBase(`/${item.href}`)}
                 class="whitespace-nowrap rounded-lg px-2 xl:px-2.5 py-2 text-xs xl:text-[13.5px] font-medium text-ink-muted transition-colors hover:bg-surface-subtle hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 {item.label}
@@ -137,7 +137,7 @@ const navWhatsappHref = getWhatsappUrl(
           siteData.navigation.map((item) => (
             <li>
               <a
-                href={item.href}
+                href={withBase(`/${item.href}`)}
                 data-mobile-nav-link
                 class="block rounded-xl px-3.5 py-2.5 text-base font-medium text-ink transition-colors hover:bg-surface-subtle hover:text-primary"
               >

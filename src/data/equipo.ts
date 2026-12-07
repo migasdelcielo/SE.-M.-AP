@@ -4,8 +4,10 @@ export interface Especialista {
   readonly id: string;
   readonly nombre: string;
   readonly especialidad: string;
-  readonly matricula: string;
+  readonly matricula?: string;
   readonly diasAtencion: string;
+  readonly descripcion?: string;
+  readonly icon?: IconName;
   readonly foto?: string;
 }
 
@@ -24,56 +26,55 @@ export const especialistasHeader = {
   eyebrow: 'Staff Médico',
   title: 'Nuestros Especialistas',
   subtitle:
-    'Contamos con profesionales comprometidos con tu salud y la de tu familia. Consultá la disponibilidad de turnos en nuestros consultorios externos de 7:00 a 21:00 hs.',
+    'Contamos con cuatro áreas principales de atención programada para acompañarte en cada etapa. Consultá disponibilidad de turnos de 7:00 a 21:00 hs.',
 } as const;
 
 /**
- * Datos de ejemplo — reemplazar con el plantel médico oficial de SE. M. AP.
- * Para agregar la fotografía de un profesional, guardarla en /public/images/equipo/
- * y completar la propiedad opcional `foto` (ej: '/images/equipo/dra-benitez.jpg').
+ * Plantel de las 4 especialidades principales de SE. M. AP.
+ * Cuando dispongas de los datos oficiales de cada profesional, reemplazá `nombre`,
+ * descomentá `matricula` (ej: 'M.P. 0000'), actualizá `diasAtencion` y opcionalmente
+ * sumá `foto` (ej: '/images/equipo/nombre.jpg').
  */
 export const especialistas: readonly Especialista[] = [
   {
-    id: 'dra-benitez',
-    nombre: 'Dra. María Laura Benítez',
+    id: 'clinica-medica',
+    nombre: 'Médico Clínico',
     especialidad: 'Clínica Médica',
-    matricula: 'M.P. 0001',
-    diasAtencion: 'Lunes a Viernes • 8:00 a 13:00 hs',
+    // matricula: 'M.P. 0000',
+    diasAtencion: 'Atención en consultorios • 7:00 a 21:00 hs (consultar días)',
+    descripcion:
+      'Evaluación integral de adultos, controles preventivos, seguimiento de enfermedades crónicas y derivaciones oportunas.',
+    icon: 'stethoscope',
   },
   {
-    id: 'dr-ramirez',
-    nombre: 'Dr. Carlos Eduardo Ramírez',
-    especialidad: 'Obstetricia y Ginecología',
-    matricula: 'M.P. 0002',
-    diasAtencion: 'Lunes, Miércoles y Viernes • 15:00 a 20:00 hs',
+    id: 'pediatria',
+    nombre: 'Médico Pediatra',
+    especialidad: 'Pediatría',
+    // matricula: 'M.P. 0000',
+    diasAtencion: 'Atención en consultorios • 7:00 a 21:00 hs (consultar días)',
+    descripcion:
+      'Control de niño sano, seguimiento del crecimiento, vacunación y atención de patologías pediátricas frecuentes.',
+    icon: 'baby',
   },
   {
-    id: 'dra-gomez',
-    nombre: 'Dra. Valeria Soledad Gómez',
-    especialidad: 'Pediatría y Neonatología',
-    matricula: 'M.P. 0003',
-    diasAtencion: 'Martes y Jueves • 9:00 a 14:00 hs',
+    id: 'ginecologia-obstetricia',
+    nombre: 'Especialista en Ginecología y Obstetricia',
+    especialidad: 'Ginecología y Obstetricia',
+    // matricula: 'M.P. 0000',
+    diasAtencion: 'Atención en consultorios • 7:00 a 21:00 hs (consultar días)',
+    descripcion:
+      'Controles ginecológicos de rutina, seguimiento integral del embarazo, asistencia obstétrica y cuidado materno.',
+    icon: 'heart-pulse',
   },
   {
-    id: 'dr-silva',
-    nombre: 'Dr. Martín Alejandro Silva',
-    especialidad: 'Cirugía General',
-    matricula: 'M.P. 0004',
-    diasAtencion: 'Lunes y Jueves • 16:00 a 20:30 hs',
-  },
-  {
-    id: 'dra-morales',
-    nombre: 'Dra. Cecilia Beatriz Morales',
-    especialidad: 'Diagnóstico por Imágenes',
-    matricula: 'M.P. 0005',
-    diasAtencion: 'Lunes a Viernes • 8:30 a 17:00 hs',
-  },
-  {
-    id: 'dr-duarte',
-    nombre: 'Dr. Javier Ignacio Duarte',
-    especialidad: 'Cardiología',
-    matricula: 'M.P. 0006',
-    diasAtencion: 'Martes, Miércoles y Viernes • 14:00 a 19:30 hs',
+    id: 'kinesiologia',
+    nombre: 'Profesional en Kinesiología',
+    especialidad: 'Kinesiología',
+    // matricula: 'M.P. 0000',
+    diasAtencion: 'Atención en consultorios • 7:00 a 21:00 hs (consultar días)',
+    descripcion:
+      'Rehabilitación traumatológica, motora y respiratoria con sesiones personalizadas para la recuperación funcional.',
+    icon: 'activity',
   },
 ];
 
@@ -94,11 +95,11 @@ export const personalAreas: readonly PersonalArea[] = [
     id: 'enfermeria',
     area: 'Enfermería 24 hs',
     descripcion:
-      'Brinda cuidado directo, administración de tratamientos y monitoreo constante en habitaciones de internación, guardia médica y sala de neonatología, priorizando la contención humana.',
+      'Brinda cuidado directo, administración de tratamientos y monitoreo constante en habitaciones de internación, guardia médica y cuidados iniciales del recién nacido, priorizando la contención humana.',
     integrantes: [
       'Licenciados/as en Enfermería (turnos rotativos)',
       'Enfermeros/as de Guardia Activa e Internación',
-      'Asistencia especializada en Neonatología',
+      'Asistencia en obstetricia y cuidados iniciales del recién nacido',
     ],
     horario: 'Guardia activa 24 hs',
     esGuardia24: true,

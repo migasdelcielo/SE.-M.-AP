@@ -18,7 +18,7 @@ function getInitials(nombre: string): string {
 
 function buildWhatsappHref(nombre: string, especialidad: string): string {
   return getWhatsappUrl(
-    `Hola, quisiera pedir un turno con ${nombre} (${especialidad}) en SE. M. AP.`
+    `Hola, quisiera pedir un turno de ${especialidad} (${nombre}) en SE. M. AP.`
   );
 }
 ---
@@ -88,23 +88,23 @@ function buildWhatsappHref(nombre: string, especialidad: string): string {
       aria-live="polite"
       class="mt-4 text-center text-xs sm:text-sm text-ink-muted"
     >
-      Mostrando {especialistas.length} profesionales
+      Mostrando {especialistas.length} especialidades disponibles
     </p>
 
-    <!-- Grilla de especialistas (1 col mobile, 2 cols tablet, 3 cols desktop) -->
+    <!-- Grilla balanceada de 2 columnas en tablet/desktop para las 4 especialidades principales -->
     <div
       id="especialistas-grid"
-      class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+      class="mx-auto mt-8 grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-2"
     >
       {
         especialistas.map((prof) => (
           <article
             data-especialista-card
             data-especialidad={prof.especialidad}
-            class="flex flex-col justify-between rounded-2xl border border-slate-200/85 bg-white p-6 shadow-xs transition-all duration-200 hover:border-slate-300/90 hover:shadow-md"
+            class="flex flex-col justify-between rounded-2xl border border-slate-200/85 bg-white p-6 sm:p-7 shadow-xs transition-all duration-200 hover:border-slate-300/90 hover:shadow-md"
           >
             <div>
-              <!-- Avatar + Badge de especialidad -->
+              <!-- Avatar (foto, ícono clínico o iniciales) + Badge de especialidad -->
               <div class="flex items-start justify-between gap-3">
                 {prof.foto ? (
                   <img
@@ -116,9 +116,16 @@ function buildWhatsappHref(nombre: string, especialidad: string): string {
                     decoding="async"
                     class="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-primary/15"
                   />
+                ) : prof.icon ? (
+                  <div
+                    class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-primary/15 bg-primary-light text-primary"
+                    aria-hidden="true"
+                  >
+                    <Icon name={prof.icon} class="h-6 w-6" />
+                  </div>
                 ) : (
                   <div
-                    class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-primary/15 bg-primary-light font-[var(--font-heading)] text-lg font-extrabold tracking-tight text-primary"
+                    class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-primary/15 bg-primary-light font-[var(--font-heading)] text-lg font-extrabold tracking-tight text-primary"
                     aria-hidden="true"
                   >
                     {getInitials(prof.nombre)}
@@ -130,14 +137,25 @@ function buildWhatsappHref(nombre: string, especialidad: string): string {
                 </span>
               </div>
 
-              <!-- Nombre y matrícula -->
+              <!-- Nombre, matrícula (si está cargada) y descripción breve -->
               <div class="mt-5">
-                <h3 class="text-lg font-bold tracking-tight text-ink leading-snug">
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-ink leading-snug">
                   {prof.nombre}
                 </h3>
-                <p class="mt-1 text-xs font-semibold tracking-wide text-ink-muted">
-                  Matrícula: {prof.matricula}
-                </p>
+                {prof.matricula ? (
+                  <p class="mt-1 text-xs font-semibold tracking-wide text-ink-muted">
+                    Matrícula: {prof.matricula}
+                  </p>
+                ) : (
+                  <p class="mt-1 text-xs font-medium text-ink-muted">
+                    Consultorios externos • Atención con turno previo
+                  </p>
+                )}
+                {prof.descripcion && (
+                  <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">
+                    {prof.descripcion}
+                  </p>
+                )}
               </div>
 
               <!-- Días y horarios de atención -->
@@ -217,7 +235,10 @@ function buildWhatsappHref(nombre: string, especialidad: string): string {
     });
 
     if (countEl) {
-      const label = visibleCount === 1 ? 'profesional' : 'profesionales';
+      const label =
+        visibleCount === 1
+          ? 'especialidad disponible'
+          : 'especialidades disponibles';
       countEl.textContent =
         selected === 'todas'
           ? `Mostrando ${visibleCount} ${label}`
