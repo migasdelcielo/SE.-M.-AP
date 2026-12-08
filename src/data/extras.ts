@@ -51,19 +51,19 @@ export const faqData = {
   eyebrow: 'Preguntas Frecuentes',
   title: 'Resolvé tus dudas antes de venir',
   subtitle:
-    'Respuestas rápidas sobre solicitud de turnos, estudios de diagnóstico por imágenes, coberturas y atención de urgencias en SE. M. AP.',
+    'Respuestas rápidas sobre la modalidad de atención, estudios de diagnóstico por imágenes, coberturas y urgencias en SE. M. AP.',
   items: [
     {
       id: 'como-pedir-turno',
-      pregunta: '¿Cómo solicito un turno para consultorios externos?',
+      pregunta: '¿Cómo funcionan los turnos para consultorios externos?',
       respuesta:
-        'Podés pedir turno escribiendo directamente por WhatsApp de 7:00 a 21:00 hs o acercándote a nuestra recepción. Te indicamos los días y horarios disponibles para Clínica Médica, Pediatría, Ginecología y Obstetricia o Kinesiología.',
+        'Los turnos no se otorgan por teléfono. La atención en consultorios externos es únicamente presencial y por orden de llegada (todos los días de 7:00 a 21:00 hs). Antes de acercarte, podés consultarnos por WhatsApp los días y horarios en que atiende cada especialidad (Clínica Médica, Pediatría, Ginecología y Obstetricia o Kinesiología).',
     },
     {
       id: 'guardia-sin-turno',
       pregunta: '¿La Guardia Médica atiende las 24 horas sin turno previo?',
       respuesta:
-        'Sí. La Guardia Médica funciona las 24 horas, todos los días del año, sin necesidad de turno previo y con atención por prioridad clínica. Ante una urgencia o emergencia médica, acercate directamente a la clínica.',
+        'Sí. La Guardia Médica funciona las 24 horas, todos los días del año, con atención por prioridad clínica. Ante una urgencia o emergencia médica, acercate directamente a la clínica.',
     },
     {
       id: 'que-llevar',
@@ -81,7 +81,7 @@ export const faqData = {
       id: 'horarios-administracion',
       pregunta: '¿En qué horario funcionan la administración y los estudios?',
       respuesta:
-        'La recepción, gestión de turnos, trámites administrativos y consultorios externos funcionan todos los días de 7:00 a 21:00 hs. El servicio de Guardia Médica permanece activo las 24 horas.',
+        'La recepción, la atención presencial por orden de llegada, los trámites administrativos y los consultorios externos funcionan todos los días de 7:00 a 21:00 hs. El servicio de Guardia Médica permanece activo las 24 horas.',
     },
   ] as readonly FaqItem[],
 } as const;
