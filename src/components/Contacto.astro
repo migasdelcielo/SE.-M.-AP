@@ -8,7 +8,7 @@ const directWhatsappHref = getWhatsappUrl(
 );
 
 const motivosConsulta = [
-  'Solicitar turno',
+  'Consultar días y horarios de atención',
   'Consulta por estudios (Ecografía / Rayos X)',
   'Internación / Obstetricia',
   'Otra consulta',
@@ -41,9 +41,11 @@ const motivosConsulta = [
       </h2>
 
       <p class="mt-4 text-base sm:text-lg leading-relaxed text-ink-muted">
-        Consultá por turnos, estudios o información administrativa. Recordá que
-        ante urgencias nuestra <strong>{clinica.horarios.guardia}</strong> funciona
-        todos los días del año.
+        Consultá por horarios de atención, estudios o información administrativa.
+        Recordá que los consultorios atienden de forma presencial por orden de
+        llegada y ante urgencias nuestra{' '}
+        <strong>{clinica.horarios.guardia}</strong> funciona todos los días del
+        año.
       </p>
     </div>
 
@@ -283,8 +285,10 @@ const motivosConsulta = [
                   class="mt-0.5 h-4 w-4 shrink-0 text-secondary-dark"
                 />
                 <p>
-                  Este canal es exclusivamente para solicitud de turnos y
-                  consultas administrativas. Por favor,{' '}
+                  Este canal es exclusivamente para consultas administrativas,
+                  horarios e información general (los turnos se otorgan
+                  únicamente de forma presencial por orden de llegada). Por
+                  favor,{' '}
                   <strong class="font-semibold text-ink">
                     no envíes estudios ni datos clínicos sensibles
                   </strong>{' '}

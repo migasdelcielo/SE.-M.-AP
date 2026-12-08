@@ -18,7 +18,7 @@ function getInitials(nombre: string): string {
 
 function buildWhatsappHref(nombre: string, especialidad: string): string {
   return getWhatsappUrl(
-    `Hola, quisiera pedir un turno de ${especialidad} (${nombre}) en SE. M. AP.`
+    `Hola SE. M. AP., quisiera consultar los días y horarios de atención de ${especialidad} (${nombre}).`
   );
 }
 ---
@@ -149,7 +149,7 @@ function buildWhatsappHref(nombre: string, especialidad: string): string {
                   </p>
                 ) : (
                   <p class="mt-1 text-xs font-medium text-ink-muted">
-                    Consultorios externos • Atención con turno previo
+                    Consultorios externos • Atención presencial por orden de llegada
                   </p>
                 )}
                 {prof.descripcion && (
@@ -169,7 +169,7 @@ function buildWhatsappHref(nombre: string, especialidad: string): string {
               </div>
             </div>
 
-            <!-- Botón secundario de turno por WhatsApp -->
+            <!-- Botón secundario de consulta por WhatsApp -->
             <div class="mt-5 pt-4 border-t border-slate-100">
               <a
                 href={buildWhatsappHref(prof.nombre, prof.especialidad)}
@@ -178,7 +178,7 @@ function buildWhatsappHref(nombre: string, especialidad: string): string {
                 class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-primary/25 bg-primary-light/50 px-4 py-2.5 text-sm font-semibold text-primary transition-all hover:border-primary hover:bg-primary hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 <Icon name="whatsapp" class="h-4 w-4 shrink-0" />
-                <span>Pedir turno</span>
+                <span>Consultar horarios</span>
               </a>
             </div>
           </article>

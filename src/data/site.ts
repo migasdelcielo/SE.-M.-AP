@@ -39,7 +39,7 @@ export const siteData = {
   seo: {
     title: `${clinica.nombre} | ${clinica.nombreCompleto} — Clínica y Guardia 24 hs en Apóstoles, Misiones`,
     description:
-      'Clínica médica en Apóstoles, Misiones. Guardia médica 24 hs, consultorios externos de 7:00 a 21:00 hs, internación, quirófano, obstetricia con recepción del recién nacido, ecografías y rayos X. Solicitá tu turno por WhatsApp.',
+      'Clínica médica en Apóstoles, Misiones. Guardia médica 24 hs, consultorios externos de 7:00 a 21:00 hs por orden de llegada, internación, quirófano, obstetricia, ecografías y rayos X. Consultá horarios y servicios por WhatsApp.',
     locale: 'es_AR',
     region: 'AR-N',
     placename: 'Apóstoles, Misiones',
@@ -61,7 +61,7 @@ export const siteData = {
     subtitle:
       'En SE. M. AP. reunimos consultorios externos, internación, quirófano, obstetricia con recepción del recién nacido y diagnóstico por imágenes en un entorno moderno, seguro y cercano para vos y tu familia.',
     primaryCta: {
-      label: 'Solicitar turno por WhatsApp',
+      label: 'Contactar por WhatsApp',
     } as HeroPrimaryCta,
     secondaryCta: {
       label: 'Ver especialidades',
@@ -85,7 +85,7 @@ export const siteData = {
       {
         id: 'atencion-general',
         title: 'Atención General y Consultorios',
-        description: `${clinica.horarios.generalCorto}.`,
+        description: `${clinica.horarios.generalCorto} • Presencial por orden de llegada.`,
         icon: 'clock',
         accent: 'primary',
       },

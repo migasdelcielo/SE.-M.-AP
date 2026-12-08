@@ -26,7 +26,7 @@ export const especialistasHeader = {
   eyebrow: 'Staff Médico',
   title: 'Nuestros Especialistas',
   subtitle:
-    'Contamos con cuatro áreas principales de atención programada para acompañarte en cada etapa. Consultá disponibilidad de turnos de 7:00 a 21:00 hs.',
+    'Contamos con cuatro áreas principales de atención presencial por orden de llegada. Consultá los días y horarios de cada especialidad de 7:00 a 21:00 hs.',
 } as const;
 
 /**
@@ -106,13 +106,13 @@ export const personalAreas: readonly PersonalArea[] = [
     icon: 'heart-pulse',
   },
   {
-    id: 'recepcion-turnos',
-    area: 'Recepción y Turnos',
+    id: 'recepcion-admision',
+    area: 'Recepción y Admisión',
     descripcion:
-      'Primer punto de contacto de la clínica. Coordina turnos presenciales y por WhatsApp, admisión de pacientes, orientación en sala de espera y trámites con obras sociales y particulares.',
+      'Primer punto de contacto de la clínica. Realiza la admisión presencial por orden de llegada, orientación en sala de espera, consultas informativas por WhatsApp y trámites con obras sociales y particulares.',
     integrantes: [
       'Admisión y Atención al Paciente',
-      'Gestión de Turnos y Consultorios',
+      'Atención Presencial por Orden de Llegada',
       'Facturación y Obras Sociales',
     ],
     horario: '7:00 a 21:00 hs',
