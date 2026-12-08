@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button
+  id="back-to-top-btn"
+  type="button"
+  aria-label="Volver arriba"
+  class="fixed bottom-24 right-7 z-40 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white/95 text-primary shadow-md backdrop-blur-xs opacity-0 pointer-events-none translate-y-2 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+>
+  <Icon name="arrow-up" class="h-5 w-5" />
+</button>
+
+<script>
+  const backToTopBtn = document.getElementById('back-to-top-btn');
+
+  const toggleBackToTop = () => {
+    if (!backToTopBtn) return;
+    const show = window.scrollY > 480;
+    backToTopBtn.classList.toggle('opacity-0', !show);
+    backToTopBtn.classList.toggle('pointer-events-none', !show);
+    backToTopBtn.classList.toggle('translate-y-2', !show);
+  };
+
+  window.addEventListener('scroll', toggleBackToTop, { passive: true });
+  toggleBackToTop();
+
+  backToTopBtn?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>

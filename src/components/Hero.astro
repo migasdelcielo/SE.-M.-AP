@@ -107,6 +107,14 @@ const accentStyles = {
               class="aspect-[4/3] w-full object-cover"
             />
 
+            {siteData.hero.image.esIlustrativa && (
+              <span
+                class="absolute top-3.5 right-3.5 rounded-lg bg-slate-900/65 px-2.5 py-1 text-[11px] font-medium text-white/95 backdrop-blur-xs"
+              >
+                Imagen ilustrativa
+              </span>
+            )}
+
             <!-- Gradiente inferior muy sutil para legibilidad de etiqueta -->
             <div
               class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-900/45 via-slate-900/10 to-transparent"
@@ -140,7 +148,7 @@ const accentStyles = {
         siteData.hero.highlights.map((item) => {
           const style = accentStyles[item.accent];
           return (
-            <article class="flex items-start gap-4 rounded-2xl border border-slate-200/85 bg-white p-5 sm:p-6 shadow-xs transition-all duration-200 hover:border-slate-300/90 hover:shadow-md">
+            <article class="flex items-start gap-4 rounded-2xl border border-slate-200/85 bg-white p-5 sm:p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300/90 hover:shadow-md">
               <div
                 class={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border ${style.iconBox}`}
               >

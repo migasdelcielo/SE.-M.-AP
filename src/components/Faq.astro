@@ -1,0 +1,93 @@
+---
+import { getWhatsappUrl } from '../data/clinica';
+import { faqData } from '../data/extras';
+import Icon from './Icon.astro';
+
+const faqWhatsappHref = getWhatsappUrl(
+  'Hola SE. M. AP., tengo una consulta que no figura en preguntas frecuentes.'
+);
+---
+
+<section
+  id="preguntas-frecuentes"
+  class="scroll-mt-20 bg-white py-20 border-t border-slate-200/70"
+  aria-labelledby="faq-heading"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Columna izquierda: Encabezado editorial + soporte rápido -->
+      <div data-reveal class="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+        <p
+          class="inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold tracking-wide text-secondary-dark"
+        >
+          <span
+            class="h-1.5 w-6 rounded-full bg-secondary shrink-0"
+            aria-hidden="true"
+          ></span>
+          <span>{faqData.eyebrow}</span>
+        </p>
+
+        <h2
+          id="faq-heading"
+          class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink leading-tight"
+        >
+          {faqData.title}
+        </h2>
+
+        <p class="text-base leading-relaxed text-ink-muted">
+          {faqData.subtitle}
+        </p>
+
+        <div
+          class="mt-6 rounded-2xl border border-slate-200/85 bg-surface-subtle p-5 space-y-3"
+        >
+          <p class="text-sm font-bold text-ink">
+            ¿Tenés otra consulta puntual?
+          </p>
+          <p class="text-xs sm:text-sm leading-relaxed text-ink-muted">
+            Escribinos por WhatsApp y recepción te orienta con gusto.
+          </p>
+          <a
+            href={faqWhatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-primary/25 bg-white px-4 py-2.5 text-sm font-semibold text-primary shadow-2xs transition-all hover:border-primary hover:bg-primary hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
+            <Icon name="whatsapp" class="h-4 w-4 shrink-0" />
+            <span>Escribir a recepción</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Columna derecha: Acordeón nativo (<details>, cero JavaScript extra) -->
+      <div data-reveal class="lg:col-span-8 space-y-3.5">
+        {
+          faqData.items.map((item, index) => (
+            <details
+              open={index === 0}
+              class="group rounded-2xl border border-slate-200/85 bg-white shadow-2xs transition-all duration-200 open:border-primary/25 open:shadow-sm hover:border-slate-300"
+            >
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset rounded-2xl">
+                <span class="font-[var(--font-heading)] text-base sm:text-[17px] font-bold text-ink leading-snug group-open:text-primary transition-colors">
+                  {item.pregunta}
+                </span>
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-surface-subtle text-ink-muted transition-all duration-200 group-open:rotate-180 group-open:bg-primary-light group-open:text-primary"
+                  aria-hidden="true"
+                >
+                  <Icon name="chevron-down" class="h-4 w-4" />
+                </span>
+              </summary>
+
+              <div class="px-5 pb-5 sm:px-6 sm:pb-6 pt-0">
+                <div class="border-t border-slate-100 pt-4 text-sm sm:text-[15px] leading-relaxed text-ink-muted">
+                  {item.respuesta}
+                </div>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

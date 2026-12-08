@@ -16,7 +16,7 @@ const personalWhatsappHref = getWhatsappUrl(
 >
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <!-- Encabezado de sección -->
-    <div class="mx-auto max-w-3xl text-center">
+    <div data-reveal class="mx-auto max-w-3xl text-center">
       <p
         class="inline-flex items-center justify-center gap-2.5 text-xs sm:text-sm font-semibold tracking-wide text-secondary-dark"
       >
@@ -40,10 +40,10 @@ const personalWhatsappHref = getWhatsappUrl(
     </div>
 
     <!-- Grilla de 2 columnas en desktop, 1 en mobile -->
-    <div class="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+    <div data-reveal class="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
       {
         personalAreas.map((item) => (
-          <article class="flex flex-col overflow-hidden rounded-2xl border border-slate-200/85 bg-white shadow-xs transition-all duration-200 hover:border-slate-300/90 hover:shadow-md">
+          <article class="flex flex-col overflow-hidden rounded-2xl border border-slate-200/85 bg-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300/90 hover:shadow-md">
             <!-- Espacio superior para fotografía grupal o visual institucional del área -->
             <div class="relative aspect-[16/7] w-full overflow-hidden border-b border-slate-200/70 bg-gradient-to-br from-primary-light via-surface-subtle to-secondary-light">
               {item.foto ? (

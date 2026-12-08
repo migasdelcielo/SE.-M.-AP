@@ -68,10 +68,11 @@ export const siteData = {
       href: '#especialistas',
     } as HeroSecondaryCta,
     image: {
-      // Reemplazar /public/images/clinic-hero.jpg por fotografía oficial de la clínica
+      // Reemplazar /public/images/clinic-hero.jpg por fotografía oficial de la clínica y cambiar esIlustrativa a false
       src: '/images/clinic-hero.jpg',
       alt: 'Recepción y pasillo moderno de atención médica de SE. M. AP. en Apóstoles, Misiones',
       caption: 'Atención médica integral • Apóstoles, Misiones',
+      esIlustrativa: true,
     },
     highlights: [
       {

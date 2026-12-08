@@ -19,6 +19,7 @@ export interface InstalacionBloque {
     readonly src: string;
     readonly alt: string;
     readonly badge: string;
+    readonly esIlustrativa?: boolean;
   };
   readonly icon: IconName;
 }
@@ -105,10 +106,11 @@ export const instalacionesData = {
         'Espacio cómodo destinado para acompañante y contención familiar',
       ],
       image: {
-        // Reemplazar /public/images/internacion.jpg por fotografía real de las habitaciones de SE. M. AP.
+        // Reemplazar /public/images/internacion.jpg por fotografía real de SE. M. AP. y cambiar esIlustrativa a false
         src: '/images/internacion.jpg',
         alt: 'Habitación privada de internación equipada y luminosa en SE. M. AP.',
         badge: 'Internación • Confort y cuidado 24 hs',
+        esIlustrativa: true,
       },
       icon: 'bed',
     },
@@ -125,10 +127,11 @@ export const instalacionesData = {
         'Área dedicada de recuperación postoperatoria con supervisión médica',
       ],
       image: {
-        // Reemplazar /public/images/quirofano.jpg por fotografía real del quirófano de SE. M. AP.
+        // Reemplazar /public/images/quirofano.jpg por fotografía real del quirófano de SE. M. AP. y cambiar esIlustrativa a false
         src: '/images/quirofano.jpg',
         alt: 'Quirófano moderno equipado con tecnología quirúrgica y monitoreo en SE. M. AP.',
         badge: 'Bioseguridad • Cirugías programadas y de urgencia',
+        esIlustrativa: true,
       },
       icon: 'shield-plus',
     },
